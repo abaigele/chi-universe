@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHI Universe</title>
+<meta name="description" content="CHI Universe: you are a planet. Talks you attend become your moons, and the moons you share introduce you to people.">
+<meta name="theme-color" content="#0B0B1E">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#view-list" data-goto="list">Skip to the session list</a>
+
+<header class="top">
+  <div class="brand">
+    <img src="assets/icon-192.png" alt="" width="28" height="28">
+    <h1>CHI Universe</h1>
+  </div>
+  <button type="button" id="aboutBtn" class="ghost">About</button>
+</header>
+
+<section class="clockbar" aria-label="Conference time">
+  <p class="clockline"><span id="clockLabel">Loading…</span> <span id="replayBadge" class="badge">Replay of CHI 2026</span></p>
+  <div id="clockCtl" class="clockctl">
+    <label class="sr-only" for="daySel">Day</label>
+    <select id="daySel"></select>
+    <button type="button" id="playBtn" aria-label="Pause time">❚❚</button>
+    <label class="sr-only" for="speedSel">Speed</label>
+    <select id="speedSel">
+      <option value="1">Real time</option>
+      <option value="20" selected>20× faster</option>
+      <option value="120">120× faster</option>
+    </select>
+    <label class="sr-only" for="timeRange">Time of day</label>
+    <input type="range" id="timeRange" min="480" max="1290" step="5">
+  </div>
+</section>
+
+<nav aria-label="Views"><div class="tabs" role="tablist" aria-label="Views">
+  <button type="button" role="tab" id="tab-sky" aria-controls="view-sky" aria-selected="true">Sky</button>
+  <button type="button" role="tab" id="tab-list" aria-controls="view-list" aria-selected="false" tabindex="-1">List</button>
+  <button type="button" role="tab" id="tab-planet" aria-controls="view-planet" aria-selected="false" tabindex="-1">My planet</button>
+  <button type="button" role="tab" id="tab-meet" aria-controls="view-meet" aria-selected="false" tabindex="-1">Meet</button>
+</div></nav>
+
+<main>
+  <!-- SKY -->
+  <section id="view-sky" role="tabpanel" aria-labelledby="tab-sky">
+    <div id="breakBanner" class="banner" hidden></div>
+    <canvas id="sky" class="sky" role="img" aria-label="The sky"></canvas>
+    <p id="skySummary" class="summary"></p>
+    <div id="card" class="card" aria-live="polite"></div>
+    <details class="legend">
+      <summary>How to read the sky</summary>
+      <ul>
+        <li><span class="dot" style="--c:#C2C3C7"></span><b>Grey rock with a green ring:</b> a session that is live now. Plain dark rocks start within 45 minutes.</li>
+        <li><span class="dot" style="--c:#FFA300"></span><b>Rock with a fiery tail:</b> a comet. A small room or a topic few people pick that hour. Attend one to earn an icy moon and a crater.</li>
+        <li><span class="dot" style="--c:#FFEC27"></span><b>Bright star:</b> a keynote.</li>
+        <li><span class="dot" style="--c:#5F574F"></span><b>Dashed line to your planet:</b> a talk you saved. It says LIVE when you can check in.</li>
+        <li><span class="dot" style="--c:#29ADFF"></span><b>Small round moons:</b> talks you attended, coloured by topic.</li>
+        <li><span class="dot" style="--c:#FFA300"></span><b>Black hole, bottom right:</b> saved talks you missed. Tap it to find the papers.</li>
+        <li><span class="dot" style="--c:#FF77A8"></span><b>Other planets and stars:</b> people you met, orbiting the talk you share.</li>
+      </ul>
+      <p>Everything in the sky is also in the List view and in the buttons below.</p>
+    </details>
+    <h2 class="px-h">In the sky now</h2>
+    <ul id="skyList" class="chips"></ul>
+    <h2 class="px-h">Orbiting you</h2>
+    <ul id="orbitList" class="chips"></ul>
+  </section>
+
+  <!-- LIST -->
+  <section id="view-list" role="tabpanel" aria-labelledby="tab-list" hidden>
+    <div class="listtools">
+      <label for="search" class="sr-only">Search sessions, papers and authors</label>
+      <input type="search" id="search" placeholder="Search sessions, papers, authors" autocomplete="off">
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" data-filter="now" aria-pressed="true">Now and next</button>
+        <button type="button" data-filter="day" aria-pressed="false">Whole day</button>
+        <button type="button" data-filter="mine" aria-pressed="false">My day</button>
+      </div>
+    </div>
+    <div id="list" class="list"></div>
+  </section>
+
+  <!-- PLANET -->
+  <section id="view-planet" role="tabpanel" aria-labelledby="tab-planet" hidden>
+    <div class="planetwrap">
+      <canvas id="planetPreview" class="preview" role="img" aria-label="Your planet"></canvas>
+      <div>
+        <p id="planetStats" class="stats"></p>
+        <label for="nick" class="lbl">Name on your planet (optional)</label>
+        <input id="nick" maxlength="24" placeholder="Shown to people you meet" autocomplete="nickname">
+      </div>
+    </div>
+    <fieldset>
+      <legend>Body</legend>
+      <div id="bodyBtns" class="optgrid"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Colours</legend>
+      <div id="colorBtns" class="optgrid"></div>
+    </fieldset>
+    <h2 class="px-h">Unlocks</h2>
+    <ul id="unlockList" class="plain"></ul>
+    <h2 class="px-h">Your moons</h2>
+    <div id="topicBreakdown"></div>
+    <ul id="moonList" class="plain"></ul>
+    <h2 class="px-h">Black hole</h2>
+    <ul id="missedList" class="plain"></ul>
+    <div class="row">
+      <button type="button" id="posterBtn" class="primary">Save a picture of my universe</button>
+    </div>
+    <h2 class="px-h">Settings</h2>
+    <label class="check"><input type="checkbox" id="reduceMotion"> Reduce motion (still sky, short animations)</label>
+    <div class="row"><button type="button" id="resetBtn" class="danger">Clear all my data on this device</button></div>
+  </section>
+
+  <!-- MEET -->
+  <section id="view-meet" role="tabpanel" aria-labelledby="tab-meet" hidden>
+    <p class="lead">Met someone at a coffee break? Swap codes. Each phone compares the talks you both attended, and the talk you share becomes a star you both orbit. Nothing is sent to a server: the code goes straight from one screen to the other camera.</p>
+    <div class="meetgrid">
+      <div class="qrbox">
+        <h2 class="px-h">Your code</h2>
+        <img id="qrImg" alt="Your meeting code as a QR code" width="220" height="220">
+        <p id="qrNote" class="small"></p>
+        <details>
+          <summary>Show the code as text</summary>
+          <label for="codeText" class="sr-only">Your code as text</label>
+          <textarea id="codeText" readonly rows="3"></textarea>
+          <button type="button" id="copyCode">Copy code</button>
+        </details>
+      </div>
+      <div>
+        <h2 class="px-h">Their code</h2>
+        <div class="row">
+          <button type="button" id="scanBtn" class="primary">Scan with camera</button>
+          <button type="button" id="demoMeet">Try a demo meeting</button>
+        </div>
+        <div id="scanBox" class="scanbox" hidden>
+          <video id="scanVideo" playsinline muted></video>
+          <p class="small">Point the camera at the other person's code.</p>
+          <button type="button" id="scanStop">Stop camera</button>
+        </div>
+        <label for="pasteCode" class="lbl">Or paste their code</label>
+        <div class="row">
+          <input id="pasteCode" placeholder="CHIU1|…" autocomplete="off">
+          <button type="button" id="pasteAdd">Add</button>
+        </div>
+        <p id="pasteErr" class="err" role="alert"></p>
+      </div>
+    </div>
+    <h2 class="px-h">People you met</h2>
+    <ul id="metList" class="plain"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Programme data © ACM CHI, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. This prototype replays CHI 2026 until the CHI 2027 programme is published.</p>
+  <p>Your planet, moons and people live only in this browser. No accounts, no tracking. <a href="https://github.com/YOUR-GITHUB-USERNAME/chi-universe" id="repoLink">Source code</a></p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">About CHI Universe</h2>
+  <p>You are a planet. Sessions drift through the sky as asteroids. Save one and it orbits on a tether. Check in while it is live and it becomes one of your moons. Miss it and it falls into the black hole, where you can still find the papers.</p>
+  <p>Comets are sessions in small rooms or on topics few people pick that hour. Attending one leaves a glowing crater on your planet. Three moons earn rings.</p>
+  <p>At coffee breaks, swap codes with someone in the Meet tab. Your phones compare moons, and the talk you share becomes a star you both orbit.</p>
+  <h3>Privacy</h3>
+  <p>There is no account and no server. Everything you do is stored in this browser's local storage. A meeting code holds only the name you chose, your planet's look and the session numbers of talks you attended.</p>
+  <h3>Accessibility</h3>
+  <p>The List view does everything the sky does, with plain buttons and headings. Every object in the sky also appears as a button under it. Reduce motion stops the drifting and shortens animations, and it follows your system setting. Colour is never the only cue: live, comet, saved and missed are also shown by shape and text.</p>
+  <h3>Data</h3>
+  <p>Programme data © ACM CHI, licensed under CC BY-NC-SA 4.0. Until the CHI 2027 programme is published, the app replays CHI 2026 with a simulated clock you can control at the top.</p>
+  <form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/vendor/jsQR.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
