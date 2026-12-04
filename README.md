@@ -4,7 +4,7 @@
 
 CHI Universe is an entry to the [ACM CHI 2027 Digital Experience Competition](https://chidigitalexperience.org/). It turns the conference programme into a pixel-art sky. Sessions drift past as asteroids, the ones you attend become moons, and the moons you share with other people give you a reason to start a conversation.
 
-Live app: https://YOUR-GITHUB-USERNAME.github.io/chi-universe/
+Live app: https://abaigele.github.io/chi-universe/
 
 ![CHI Universe icon](assets/icon-512.png)
 
