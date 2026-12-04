@@ -96,7 +96,7 @@ function sessionBody(s, now, collapsePapers) {
     </li>`).join("");
   return `
     <p class="status ${cls}" data-status="${s.id}">${esc(statusText(s, now))}</p>
-    ${s.rare ? `<p class="hint">Comet: ${s.cap ? `a ${s.cap}-seat room` : "a smaller room"} and a topic few people pick this hour. Attend for an icy moon and a crater.</p>` : ""}
+    ${s.rare ? `<p class="hint">Comet: ${s.cap && s.cap <= 150 ? `a small ${s.cap}-seat room, on a topic few others cover this hour` : "a topic few other sessions cover this hour"}. Attend for an icy moon and a crater.</p>` : ""}
     ${s.de ? `<p class="hint">${esc(s.de)}</p>` : ""}
     <div class="actions">${acts}</div>
     ${papers.length ? (() => {
@@ -250,7 +250,7 @@ function refreshSkyLists(force) {
   const bb = $("breakBanner");
   if (brk) {
     bb.hidden = false;
-    bb.innerHTML = `<p><b>${brk[2]} until ${fmtTime(brk[1])}.</b> Swap codes with someone you meet.</p><button type="button" data-goto-tab="meet">Open Meet</button>`;
+    bb.innerHTML = `<p><b>${brk[2]} until ${fmtTime(brk[1])}.</b> Swap codes with people you meet.</p><button type="button" data-goto-tab="meet">Meet</button>`;
   } else bb.hidden = true;
 }
 

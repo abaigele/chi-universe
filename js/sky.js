@@ -31,7 +31,7 @@ const SKY = {
   resize() {
     const cw = this.canvas.clientWidth || 360;
     this.scale = cw >= 640 ? 3 : 2;
-    const ch = Math.min(Math.max(window.innerHeight * 0.56, 300), 560);
+    const ch = Math.min(Math.max(window.innerHeight * 0.5, 300), 560);
     this.W = Math.floor(cw / this.scale);
     this.H = Math.floor(ch / this.scale);
     this.surf.resize(this.W, this.H);

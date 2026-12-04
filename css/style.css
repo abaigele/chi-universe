@@ -66,8 +66,9 @@ nav { position: sticky; top: 0; z-index: 5; }
 
 .sky { display: block; width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; background: #0B0B1E; border: 2px solid var(--line); touch-action: manipulation; }
 .summary { color: var(--muted); font-size: 14px; margin: 6px 0 10px; }
-.banner { background: #3b2a0a; border: 2px solid var(--comet); padding: 10px 12px; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.banner { background: #3b2a0a; border: 2px solid var(--comet); padding: 6px 10px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 14px; line-height: 1.35; }
 .banner p { margin: 0; }
+.banner button { min-height: 36px; padding: 4px 10px; font-size: 14px; white-space: nowrap; }
 
 .card { background: var(--surface); border: 2px solid var(--line); padding: 12px 14px; margin: 0 0 8px; }
 .card:empty { display: none; }
